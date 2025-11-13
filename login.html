@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title id="title"></title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="theme-color" content="#1FA2FF" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+  <div class="bg">
+    
+        $(if chap-id)
+        <form name="sendin" action="$(link-login-only)" method="post">
+            <input type="hidden" name="username" />
+            <input type="hidden" name="password" />
+            <input type="hidden" name="dst" value="$(link-orig)" />
+            <input type="hidden" name="popup" value="true" />
+        </form>
+
+        <script type="text/javascript" src="md5.js"></script>
+        <script type="text/javascript">
+            function doLogin() {
+                document.sendin.username.value = document.login.username.value;
+                document.sendin.password.value = hexMD5('$(chap-id)' + document.login.password.value +
+                    '$(chap-challenge)');
+                document.sendin.submit();
+                return false;
+            }
+        </script>
+        $(endif)
+          
+            <div id="main" class="main">
+            
+            <div class="box">
+                <img src="img/BMT Logo transparan.png" alt="PT. Berkah Mana Tahan" style="border-radius: 10px; width:220px; height:auto; box-shadow: 0 4px 8px rgba(0,0,0,0.2);"/>
+            </div>
+            <div class="box" style="color:#fff; margin-bottom: 20px;">
+                <h2 style="margin: 10px 0; font-size: 30px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); font-weight: bold; letter-spacing: 1px;">PT. BERKAH MANA TAHAN</h2>
+                <p style="margin: 8px 0; font-size: 17px; font-weight: bold; color: #90EE90; text-shadow: 1px 1px 3px rgba(0,0,0,0.3);">berkahmaju.id</p>
+                <hr style="border: none; border-top: 2px solid rgba(255,255,255,0.4); margin: 15px 30px; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+                <p style="margin: 10px 0; font-size: 15px; font-weight: bold; color: #E8F5E9;">🌐 WiFi Karyawan</p>
+                <p style="margin: 8px 0; font-size: 13px; font-style: italic; color: #C8E6C9;">Gunakan akun karyawan Anda untuk login</p>
+            </div>
+            <div class="container">
+            <div class="box" id="infologin"></div>
+
+            <form autocomplete="off" name="login" action="$(link-login-only)" method="post" $(if chap-id) onSubmit="return doLogin()"
+                $(endif) id="loginForm">
+                <input type="hidden" name="dst" value="$(link-orig)" />
+                <input type="hidden" name="popup" value="true" />
+                
+                <div style="width: 90%; margin: 0 auto 10px auto;">
+                    <input class="username" name="username" type="text" value="$(username)" placeholder="Masukkan username Anda" />
+                </div>
+                
+                <div style="position: relative; width: 90%; margin: 0 auto;">
+                    <input class="password" id="passwordInput" name="password" placeholder="Masukkan password" type="password" style="padding-right: 45px;" />
+                    <span id="togglePassword" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #71B280; font-size: 20px;">👁️</span>
+                </div>
+                
+                $(if error)<div class="notice"><strong>⚠️ Login Gagal!</strong><br>$(error)<br><small>Periksa kembali username dan password Anda</small></div>$(endif)
+                <button class="button" type="submit" id="loginBtn">
+                    <span id="btnText"><i class="icon icon-login">&#xe803;</i> Login</span>
+                    <span id="btnLoader" style="display:none;">⏳ Memproses...</span>
+                </button>
+
+            </form>
+
+ <p style="margin: 5px 0; font-size: 14px;">Tiyuh Suka Jaya, Kec. Gunung Agung</p>
+                <p style="margin: 5px 0; font-size: 14px;">Kab. Tulang Bawang Barat</p>
+                <p style="margin: 5px 0; font-size: 14px;">Provinsi Lampung - Indonesia</p>
+                <p style="margin: 5px 0; font-size: 13px; font-style: italic;">Telp. 082259053215</p>
+                <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 15px 0;">
+                <p style="margin: 5px 0; font-size: 12px; color: #666;">
+                    <strong>Butuh Bantuan?</strong><br>
+                    <a href="https://helpdesk.sahabatagro.co.id/" target="_blank" style="color: #56ab2f; text-decoration: none; font-weight: bold;">
+                        🔧 Hubungi IT Support
+                    </a>
+                </p>
+        <br />
+        <div class="box" style="color:#000;">
+            <i>Copyright &copy; 2025 Freddy Mazmur</i><br />
+            <a href="https://helpdesk.sahabatagro.co.id/" target="_blank" style="color: #56ab2f; text-decoration: none; font-size: 12px; margin-top: 5px; display: inline-block;">
+                💬 Support & Helpdesk
+            </a>
+        </div>
+        </div>
+
+<script type="text/javascript">
+var hostname = window.location.hostname;
+document.getElementById('title').innerHTML = hostname  + " > login";
+
+document.login.username.focus();
+
+// Password Toggle Show/Hide
+var togglePassword = document.getElementById('togglePassword');
+var passwordInput = document.getElementById('passwordInput');
+
+if(togglePassword && passwordInput) {
+    togglePassword.addEventListener('click', function() {
+        if(passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            togglePassword.innerHTML = '🙈';
+        } else {
+            passwordInput.type = 'password';
+            togglePassword.innerHTML = '👁️';
+        }
+    });
+}
+
+// Loading Animation on Submit
+var loginForm = document.getElementById('loginForm');
+var loginBtn = document.getElementById('loginBtn');
+var btnText = document.getElementById('btnText');
+var btnLoader = document.getElementById('btnLoader');
+
+if(loginForm && loginBtn) {
+    loginForm.addEventListener('submit', function() {
+        btnText.style.display = 'none';
+        btnLoader.style.display = 'inline';
+        loginBtn.disabled = true;
+        loginBtn.style.opacity = '0.7';
+    });
+}
+
+// Konfigurasi Login Karyawan
+
+// Konfigurasi Login Karyawan
+var config = {
+    loginMessage : "Masukkan Username dan Password karyawan Anda",
+    setCase : "false", // lowercase, uppercase or false (atur huruf besar/kecil otomatis)
+}
+
+var infologin = document.getElementById('infologin');
+infologin.innerHTML = config.loginMessage;
+var username = document.login.username;
+var password = document.login.password;
+username.placeholder = "Username";
+password.type = "password";
+
+// Fungsi untuk mengatur huruf besar/kecil pada username
+function setuplowmem() {
+    var userValue = username.value;
+    if(config.setCase == "lowercase") {
+        username.value = userValue.toLowerCase();
+    } else if(config.setCase == "uppercase") {
+        username.value = userValue.toUpperCase();
+    }
+}
+
+username.onkeyup = setuplowmem;
+username.focus();
+
+
+
+</script>
+
+</body>
+
+</html>
